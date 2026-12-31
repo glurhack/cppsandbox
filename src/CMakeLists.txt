@@ -23,7 +23,7 @@ target_sources(sandbox_lib
       base.h
 )
 
-target_link_libraries(sandbox_lib PRIVATE sandbox_shared)
+target_link_libraries(sandbox_lib PUBLIC sandbox_shared)
 
 add_executable(sandbox_main)
 
@@ -42,3 +42,4 @@ endforeach()
 
 add_subdirectory(dsa)
 add_subdirectory(any)
+add_subdirectory(leetcode)

@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 4.5)
+cmake_minimum_required(VERSION 4.2)
 
 set(CMAKE_CXX_STANDARD 26)
 set(CMAKE_CXX_STANDARD_REQUIRED TRUE)
@@ -11,6 +11,8 @@ option(ENABLE_CLANG_TIDY "Run clang-tidy during build" ON)
 
 option(SANDBOX_BUILD_EXAMPLES "Build examples programs" ON)
 
+set(BUILD_SHARED_LIBS OFF)
+set(CMAKE_BUILD_TYPE DEBUG)
 add_library(sandbox_options INTERFACE)
 if(MSVC)
   target_compile_options(sandbox_options INTERFACE /W4 /permissive- /EHs-c-)
@@ -51,7 +53,6 @@ endif()
 
 include(CTest)
 
-add_subdirectory(include)
 add_subdirectory(external)
 add_subdirectory(src)
 

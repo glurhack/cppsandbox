@@ -1,5 +1,4 @@
 /build/
-/external/
 CMakeUserPresets.json
 compile_commands.json
 .cache

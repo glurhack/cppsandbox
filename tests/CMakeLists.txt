@@ -1,12 +1,8 @@
 
-add_executable(sandbox_test hello_test.cpp)
-
-target_link_libraries(sandbox_test PRIVATE
-  sandbox_lib
-  sandbox_options
-  GTest::gtest_main
-)
-
 include(GoogleTest)
-gtest_discover_tests(sandbox_test)
 
+add_executable(test_leetcode leetcode.cpp)
+target_include_directories(test_leetcode PUBLIC ../src/)
+target_link_libraries(test_leetcode PRIVATE leetcode GTest::gtest_main)
+
+gtest_discover_tests(test_leetcode)
